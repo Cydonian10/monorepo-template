@@ -1,0 +1,10 @@
+{
+  "name": "tienda-vasquez",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.6.0",
+  "scripts": {
+    "dev:api": "pnpm --filter @tienda-vasquez/api start:dev",
+    "build:api": "pnpm --filter @tienda-vasquez/api build"
+  }
+}
