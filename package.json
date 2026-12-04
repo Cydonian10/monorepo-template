@@ -4,7 +4,8 @@
   "private": true,
   "packageManager": "pnpm@11.6.0",
   "scripts": {
-    "dev:api": "pnpm --filter @tienda-vasquez/api start:dev",
-    "build:api": "pnpm --filter @tienda-vasquez/api build"
+    "dev:api": "pnpm --filter api start:dev",
+    "build:api": "pnpm --filter api build",
+    "dev": "pnpm --parallel --filter api --filter web run dev"
   }
 }
