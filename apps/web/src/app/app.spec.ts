@@ -1,24 +1,19 @@
+import { provideRouter } from '@angular/router';
 import { TestBed } from '@angular/core/testing';
-import { App } from './app';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
+import { LoginForm } from './auth/components/login-form/login-form';
 
-describe('App', () => {
+describe('LoginForm', () => {
   beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [App],
-    })
-      .compileComponents();
+    await TestBed.configureTestingModule({ imports:[LoginForm], providers:[provideRouter([]),provideHttpClient(),provideHttpClientTesting()] }).compileComponents();
   });
-
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it('should render title', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, web');
+  it('muestra el ingreso cuando no hay sesión', () => {
+    const fixture=TestBed.createComponent(LoginForm);
+    const http = TestBed.inject(HttpTestingController);
+    http.expectOne('http://localhost:3000/auth/me').flush({}, {status:401,statusText:'Unauthorized'});
+    http.expectOne('http://localhost:3000/auth/oidc/google/config').flush({enabled:true});
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Iniciar sesión');
   });
 });

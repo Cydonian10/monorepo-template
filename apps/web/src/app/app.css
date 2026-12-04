@@ -1,0 +1,5 @@
+main { max-width: 28rem; margin: 4rem auto; padding: 1.5rem; font-family: system-ui, sans-serif; }
+form, label { display: grid; gap: .5rem; }
+form { gap: 1rem; margin-bottom: 1rem; }
+input, button { padding: .7rem; font: inherit; }
+button { margin: .25rem; cursor: pointer; }
