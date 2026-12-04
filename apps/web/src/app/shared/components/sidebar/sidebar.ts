@@ -17,6 +17,7 @@ import {
 import { Router, RouterLink, RouterLinkActive, NavigationEnd } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
+import { Button } from '../button/button';
 
 export interface SidebarLink {
   label: string;
@@ -35,20 +36,20 @@ export interface SidebarSection {
 
 @Component({
   selector: 'app-sidebar-menu-link',
-  imports: [RouterLink, RouterLinkActive, LucideDynamicIcon],
+  imports: [RouterLink, RouterLinkActive, LucideDynamicIcon, Button],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <a
+      appButton
+      variant="ghost"
+      color="neutral"
+      size="sm"
       [routerLink]="item().route"
       routerLinkActive="bg-primary/15 text-primary"
       [routerLinkActiveOptions]="{ exact: true }"
       (click)="selected.emit()"
-      class="text-base-content no-underline transition-colors hover:bg-base-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none"
-      [class]="
-        nested()
-          ? 'block rounded-lg px-3 py-2.75 text-[13px] opacity-80'
-          : 'flex w-full items-center gap-3 rounded-[9px] px-3 py-2.75 text-sm'
-      "
+      class="w-full justify-start gap-3 rounded-[9px] text-left font-normal no-underline hover:bg-base-200 hover:no-underline motion-reduce:transition-none"
+      [class]="nested() ? 'px-3 py-2.75 text-[13px] opacity-80' : 'px-3 py-2.75 text-sm'"
     >
       @if (!nested()) {
         <span class="w-4.5 shrink-0 text-primary">
@@ -121,6 +122,8 @@ class SidebarMenuGroup {
 })
 export class Sidebar {
   readonly sections = input.required<readonly SidebarSection[]>();
+  readonly userName = input('');
+  readonly userRole = input('');
   protected readonly mobileOpen = signal(false);
   private readonly expanded = signal<Record<string, boolean>>({});
   private readonly router = inject(Router);

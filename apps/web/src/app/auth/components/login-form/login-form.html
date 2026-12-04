@@ -17,7 +17,8 @@
     <p class="mt-3 text-center text-sm text-base-content/65">
       Ya iniciaste sesión como {{ user.role === 'ADMIN' ? 'administrador' : 'cliente' }}.
     </p>
-    @if (!user.emailVerified) {
+    <a routerLink="/panel" class="mt-6 block text-center text-secondary hover:underline">Ir a mi panel</a>
+      @if (!user.emailVerified) {
       <p class="mt-6 text-center text-sm leading-5 text-base-content/65">
         Tu correo aún no está verificado.
       </p>

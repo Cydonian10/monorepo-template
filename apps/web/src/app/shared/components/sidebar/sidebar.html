@@ -44,7 +44,12 @@
       </div>
       @for (item of section.items; track item.label) {
         @if (isGroup(item)) {
-          <app-sidebar-menu-group [group]="item" [open]="isOpen(item)" (toggled)="toggle(item)" (selected)="close()" />
+          <app-sidebar-menu-group
+            [group]="item"
+            [open]="isOpen(item)"
+            (toggled)="toggle(item)"
+            (selected)="close()"
+          />
         } @else {
           <app-sidebar-menu-link [item]="item" (selected)="close()" />
         }
@@ -54,8 +59,12 @@
   <div class="flex items-center gap-2.5 border-t border-base-300 p-4 text-xs">
     <span
       class="grid size-8.5 place-items-center rounded-[10px] bg-primary/15 font-semibold text-primary"
-      >A</span
+      >{{ userName().charAt(0).toUpperCase() || 'U' }}</span
     >
-    <div><strong>ADMIN</strong><small class="block opacity-60">Administración</small></div>
+    <div>
+      <strong>{{ userName() }}</strong><small class="block opacity-60">{{
+        userRole() === 'ADMIN' ? 'Administrador' : 'Cliente'
+      }}</small>
+    </div>
   </div>
 </aside>
